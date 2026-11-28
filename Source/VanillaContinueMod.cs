@@ -1,3 +1,4 @@
+using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -17,6 +18,7 @@ namespace VanillaContinue
         {
             Instance = this;
             Settings = GetSettings<VanillaContinueSettings>();
+            new Harmony("codexvn.VanillaContinue").PatchAll(typeof(VanillaContinueMod).Assembly);
         }
 
         public override string SettingsCategory()
